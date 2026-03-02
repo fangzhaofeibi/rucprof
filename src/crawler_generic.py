@@ -30,6 +30,11 @@ class GenericCrawler:
             if target:
                 if attr == "text":
                     return target.get_text(separator=" ", strip=True) # Use separator to handle br tags
+                
+                # Handle Scrapy-style ::attr(name)
+                if attr.startswith("attr(") and attr.endswith(")"):
+                    attr = attr[5:-1]
+                    
                 return target.get(attr, "").strip()
         else:
             matches = element.select(selector)
